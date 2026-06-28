@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const { getExpenses, addExpense, updateExpense, deleteExpense, getExpenseSummary, getMonthlyTrend } = require('../controllers/expenseController');
+const { protect } = require('../middleware/auth');
+router.use(protect);
+router.get('/summary/category', getExpenseSummary);
+router.get('/summary/monthly', getMonthlyTrend);
+router.get('/', getExpenses);
+router.post('/', addExpense);
+router.put('/:id', updateExpense);
+router.delete('/:id', deleteExpense);
+module.exports = router;
